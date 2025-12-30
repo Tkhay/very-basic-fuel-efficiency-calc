@@ -7,26 +7,30 @@
   </head>
   <body>
     <h1>This is the fuel calculator</h1>
-    <p>Use this form to check</p>
+    <p>Use this form to check mpg</p>
     <form method="POST">
+      <select name="units" id="unit">
+        <option value="mpg">Miles per Gallon(MPG)</option>
+        <option value="kml">Kilometers per Liter(KM/L)</option>
+      </select>
       <input
         type="number"
-        id="miles"
-        name="miles"
-        placeholder="Enter your miles"
+        id="distance"
+        name="distance"
+        placeholder="Enter your Distance"
         required
       />
       <input
         type="number"
-        id="gallons"
-        name="gallons"
-        placeholder="Enter the gallons here"
+        id="volume"
+        name="volume"
+        placeholder="Enter the volume here"
         required
       />
       <button type="submit">Calculate</button>
     </form>
     {% if calculation %}
-    <p>Your fuel efficiency is: {{calculation | round 2}}</p>
+    <p>Your fuel efficiency is: {{calculation | round (2)}}</p>
     {% endif %}
   </body>
 </html>

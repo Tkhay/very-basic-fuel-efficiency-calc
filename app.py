@@ -7,10 +7,14 @@ app= Flask(__name__)
 def home():
     result= None
     if request.method == 'POST':
-        miles = float(request.form.get('miles'))
-        gallons = float(request.form.get('gallons'))
-
-        result = get_mpg(miles, gallons)
+        val1 = float(request.form.get('distance'))
+        val2 = float(request.form.get('volume'))
+        unit_choice = request.form.get('units')
+        if unit_choice == "mpg":
+            result = get_mpg(val1,val2)
+        elif unit_choice == 'kml':
+            result = get_kml(val1, val2)
+            
     return render_template('index.html', calculation = result)
     
 
