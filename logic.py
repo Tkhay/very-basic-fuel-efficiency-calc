@@ -11,7 +11,5 @@ def get_kml(km, liters):
     return kml
 
 if __name__ == '__main__':
-    # This only runs if you do: python3 logic.py
-    # It will NOT run if you start app.py
     print("Logic module has been loaded for testing!")
     print(get_mpg(300, 10))
